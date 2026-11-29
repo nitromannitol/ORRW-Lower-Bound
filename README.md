@@ -183,9 +183,9 @@ Lattice-Probability has no prebuilt cache, so the first build compiles it as wel
 repositories, pinned in [`lake-manifest.json`](lake-manifest.json):
 
 - mathlib: `https://github.com/leanprover-community/mathlib4` at
-  `81a5d257c8e410db227a6665ed08f64fea08e997`;
+  `065356127b1dc0016f66b7283ce0ce2c4055aa55`;
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `bbe0b90a7cf0517db0578139aaab7f152edbc45e`.
+  `4813e841be22ce80bb1ad2d24ba606a63eb98b8a`.
 
 The checkers in `tools/` need Python 3.10 or newer and PyYAML
 (`python3 -m pip install -r tools/requirements.txt`). `python3 tools/verify.py` runs all of them and
