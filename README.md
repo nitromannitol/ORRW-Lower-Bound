@@ -167,7 +167,7 @@ generates this paragraph and the tables from [`ledger/manifest.yaml`](ledger/man
 
 ## Building
 
-Install [elan](https://github.com/leanprover/elan). The toolchain (Lean `v4.32.0`) is pinned in
+Install [elan](https://github.com/leanprover/elan). The toolchain (Lean `v4.35.0-rc2`) is pinned in
 [`lean-toolchain`](lean-toolchain), and Lake fetches the dependencies.
 
 ```bash
