@@ -90,7 +90,7 @@ theorem sum_eta_grad_le {N : ℕ} (w : Fin N → Dir d) (R : ℕ) (z : Site d)
         (if (w ⟨j, hj⟩).2 then (pos w j - z, (w ⟨j, hj⟩).1)
           else (pos w (j + 1) - z, (w ⟨j, hj⟩).1))
       else (0, (w ⟨m, hmN⟩).1), fun j hj => ?_⟩
-    exact dif_pos hj
+    exact dite_eq_left hj
   -- the value of the summand at `iota j`
   have hval : ∀ (j : ℕ) (hj : j < N),
       |gR R ((iota j).1 + dirVec ((iota j).2, true)) - gR R (iota j).1|
@@ -99,13 +99,13 @@ theorem sum_eta_grad_le {N : ℕ} (w : Fin N → Dir d) (R : ℕ) (z : Site d)
     have hs : pos w (j + 1) = pos w j + dirVec (w ⟨j, hj⟩) := LatticeProb.pos_succ w j hj
     rw [hiota j hj]
     by_cases hb : (w ⟨j, hj⟩).2 = true
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       have he : (((w ⟨j, hj⟩).1, true) : Dir d) = w ⟨j, hj⟩ := by rw [← hb]
       simp only [he]
       have hx : pos w j - z + dirVec (w ⟨j, hj⟩) = pos w (j + 1) - z := by
         rw [hs]; abel
       rw [hx]
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       have hb' : (w ⟨j, hj⟩).2 = false := by simpa using hb
       have hfl : dirVec (((w ⟨j, hj⟩).1, true) : Dir d) = -dirVec (w ⟨j, hj⟩) := by
         have hflip := dirVec_flip (w ⟨j, hj⟩)
@@ -123,13 +123,13 @@ theorem sum_eta_grad_le {N : ℕ} (w : Fin N → Dir d) (R : ℕ) (z : Site d)
     have hs : pos w (j + 1) = pos w j + dirVec (w ⟨j, hj⟩) := LatticeProb.pos_succ w j hj
     rw [hiota j hj]
     by_cases hb : (w ⟨j, hj⟩).2 = true
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       have he : (((w ⟨j, hj⟩).1, true) : Dir d) = w ⟨j, hj⟩ := by rw [← hb]
       simp only [he]
       have hx : pos w j - z + z = pos w j := by abel
       rw [hx, ← hs]
       rfl
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       have hb' : (w ⟨j, hj⟩).2 = false := by simpa using hb
       have hfl : dirVec (((w ⟨j, hj⟩).1, true) : Dir d) = -dirVec (w ⟨j, hj⟩) := by
         have hflip := dirVec_flip (w ⟨j, hj⟩)

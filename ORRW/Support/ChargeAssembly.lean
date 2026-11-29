@@ -64,7 +64,7 @@ lemma gamma_sigma_pred_eq (hd : 0 < d) (β : ℝ) (w : Fin n → Dir d) {j : ℕ
     gamma β w (sigma w j - 1)
       = 2 * (d : ℝ) * β * LatticeProb.h (S w (sigma w (j - 1))) (pos w (sigma w j - 1)) := by
   unfold gamma
-  rw [if_neg (nu_sigma_pred_ne_zero hd w hj hfin), S_sigma_pred hd w hj hfin]
+  rw [ite_eq_right (nu_sigma_pred_ne_zero hd w hj hfin), S_sigma_pred hd w hj hfin]
 
 /-! ### The multiplicity bound -/
 
@@ -150,7 +150,7 @@ lemma charge_sum_le (hd : 0 < d) {β : ℝ} (hβ : 1 ≤ β) (w : Fin n → Dir 
           (LatticeProb.h ((Finset.Iio i).image x) (x i)
             + u (insert (x i) ((Finset.Iio i).image x)) (x i)) := by
   classical
-  haveI : Nonempty (Fin M) := ⟨⟨0, hM1⟩⟩
+  have : Nonempty (Fin M) := ⟨⟨0, hM1⟩⟩
   have hβ0 : (0 : ℝ) ≤ β := le_trans zero_le_one hβ
   have hdR : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
   have hFhnn : ∀ i : Fin M, (0 : ℝ) ≤ LatticeProb.h ((Finset.Iio i).image x) (x i) :=

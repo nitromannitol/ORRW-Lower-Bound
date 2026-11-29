@@ -167,7 +167,7 @@ theorem partialTraj_step_singleton [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] (
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     rw [Prod.mk.eta]
     exact (MeasurableEquiv.IicProdIoc (X := fun _ : ℕ => Dir d)
-      (Nat.le_succ n)).toEquiv.apply_eq_iff_eq_symm_apply
+      (Nat.le_succ n)).toEquiv.eq_symm_apply.symm
   rw [hpre, Measure.prod_prod,
     Kernel.map_apply _ (MeasurableEquiv.piSingleton (X := fun _ : ℕ => Dir d) n).measurable y]
 

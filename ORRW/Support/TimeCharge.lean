@@ -206,11 +206,11 @@ theorem prb_le_exp_of_expect_exp {d N : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 1 �
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun w _ => ?_
     by_cases h : P w
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have h2 : Real.exp t ≤ Real.exp (g w) := Real.exp_le_exp.mpr (hP w h)
       calc Real.exp t * (prob β w * 1) = prob β w * Real.exp t := by ring
         _ ≤ prob β w * Real.exp (g w) := mul_le_mul_of_nonneg_left h2 (prob_pos hd hβ w).le
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have hz : Real.exp t * (prob β w * 0) = 0 := by ring
       rw [hz]
       exact mul_nonneg (prob_pos hd hβ w).le (Real.exp_nonneg _)

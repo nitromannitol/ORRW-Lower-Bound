@@ -105,8 +105,8 @@ lemma prb_mono (hd : 0 < d) {β : ℝ} (hβ : 1 ≤ β) {N : ℕ}
   refine Finset.sum_le_sum fun w _ => ?_
   refine mul_le_mul_of_nonneg_left ?_ (prob_pos hd hβ w).le
   by_cases h : P w
-  · rw [if_pos h, if_pos (hPQ w h)]
-  · rw [if_neg h]
+  · rw [ite_eq_left h, ite_eq_left (hPQ w h)]
+  · rw [ite_eq_right h]
     split <;> norm_num
 
 /-! ### Elementary positivity -/
@@ -214,12 +214,12 @@ lemma gamma_le_bound (hd : 2 ≤ d) {C : ℝ} (hCpos : 0 < C)
   have h2dβ : (0 : ℝ) ≤ 2 * (d : ℝ) * β := mul_nonneg (by positivity) hβ0
   unfold gamma
   by_cases h0 : nu w t = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     have hpos : (0 : ℝ) ≤ 2 * (d : ℝ) * (1 + 2 * C) * β * (k : ℝ) ^ ((2 : ℝ) / (d : ℝ)) := by
       have h1 : (0 : ℝ) ≤ 2 * (d : ℝ) * (1 + 2 * C) := by nlinarith [hCpos]
       exact mul_nonneg (mul_nonneg h1 hβ0) hkp0
     linarith
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     have hnot : pos w t ∉ S w t := fun hc => h0 ((nu_eq_zero_iff hd1 w t).mpr hc)
     have hh : LatticeProb.h (S w t) (pos w t) ≤ (1 + 2 * C) * (k : ℝ) ^ ((2 : ℝ) / (d : ℝ)) := by
       rcases (S w t).eq_empty_or_nonempty with he | hne
@@ -286,10 +286,10 @@ theorem sigma_tail_of {d : ℕ} (hd : 2 ≤ d) :
         = min (sigma v k) M + (if sigma v k ≤ M then 0 else 1) := by
     intro M v a
     by_cases hcase : sigma v k ≤ M
-    · rw [if_pos hcase, sigma_snoc_of_le v a hcase]; omega
+    · rw [ite_eq_left hcase, sigma_snoc_of_le v a hcase]; omega
     · push Not at hcase
       have := sigma_snoc_of_lt v a hcase
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       omega
   have hΦ0 : ∀ v : Fin 0 → Dir d, Phi v (min (sigma v k) 0) = 0 := by
     intro v
@@ -381,7 +381,7 @@ theorem sigma_tail_of {d : ℕ} (hd : 2 ≤ d) :
                   - Phi v (min (sigma v k) M)))) / mu β v M := by
     intro M v
     by_cases hcase : sigma v k ≤ M
-    · rw [if_pos hcase]
+    · rw [ite_eq_left hcase]
       have hzero : ∀ a : Dir d, stepWeight β v M a *
             ((Gamma β (Fin.snoc v a) (min (sigma (Fin.snoc v a) k) (M + 1))
                 - Gamma β v (min (sigma v k) M))
@@ -396,7 +396,7 @@ theorem sigma_tail_of {d : ℕ} (hd : 2 ≤ d) :
       rw [Finset.sum_congr rfl (fun a _ => hzero a)]
       simp
     · push Not at hcase
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       have hcongr : ∀ a : Dir d, stepWeight β v M a *
             ((Gamma β (Fin.snoc v a) (min (sigma (Fin.snoc v a) k) (M + 1))
                 - Gamma β v (min (sigma v k) M))

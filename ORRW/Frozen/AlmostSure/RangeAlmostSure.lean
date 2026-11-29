@@ -41,7 +41,7 @@ theorem ORRW.Frozen.range_ae {d : ℕ} [hd0 : Fact (0 < d)] (hd : 2 ≤ d) :
   obtain ⟨c, C, hc, hC, htail⟩ := ORRW.Frozen.range_tail d hd
   refine ⟨c, hc, ?_⟩
   intro β hβ
-  haveI : Fact (1 ≤ β) := ⟨hβ⟩
+  have : Fact (1 ≤ β) := ⟨hβ⟩
   set e : ℝ := (d : ℝ) / ((d : ℝ) + 1) with he
   set α : ℝ := ((d : ℝ) - 1) / ((d : ℝ) + 1) with hα
   have hd1 : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
@@ -56,7 +56,7 @@ theorem ORRW.Frozen.range_ae {d : ℕ} [hd0 : Fact (0 < d)] (hd : 2 ≤ d) :
     intro n
     rw [hBad]
     by_cases hn : C * β ≤ (n : ℝ)
-    · simp only [hn, if_true]
+    · simp only [hn, ite_true]
       have heq := pathMeasure_event (d := d) (β := β) n
         (fun w : Fin n → Dir d => ((R w n).card : ℝ) < c * β ^ (-e) * (n : ℝ) ^ e)
       rw [heq]
@@ -64,7 +64,7 @@ theorem ORRW.Frozen.range_ae {d : ℕ} [hd0 : Fact (0 < d)] (hd : 2 ≤ d) :
       congr 2
       rw [Real.div_rpow (by positivity) (by linarith), Real.rpow_neg (by linarith)]
       field_simp
-    · simp only [hn, if_false, measure_empty]
+    · simp only [hn, ite_false, measure_empty]
       exact zero_le
   -- and the bound is summable
   have hsum : ∑' n, pathMeasure (d := d) β (Bad n) ≠ ⊤ := by
@@ -83,6 +83,6 @@ theorem ORRW.Frozen.range_ae {d : ℕ} [hd0 : Fact (0 < d)] (hd : 2 ≤ d) :
     Filter.eventually_atTop.2 ⟨⌈C * β⌉₊, fun n hn => le_trans (Nat.le_ceil _) (by exact_mod_cast hn)⟩
   filter_upwards [hω, hev] with n hn hnC
   rw [hBad] at hn
-  simp only [hnC, if_true, Set.mem_setOf_eq, not_lt] at hn
+  simp only [hnC, ite_true, Set.mem_ofPred_eq, not_lt] at hn
   exact hn
 

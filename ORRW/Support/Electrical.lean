@@ -82,7 +82,7 @@ theorem isUnitVoltage_voltage (hd : 1 ≤ d) {A : Finset (Site d)} {x : Site d} 
   · have hyB : y ∈ insert x A := Finset.mem_insert_of_mem hy
     have hyx : y ≠ x := fun h => hx (h ▸ hy)
     have hlap := green_lap' (d := d) (by omega) (insert x A) ⟨x, Finset.mem_insert_self x A⟩ y hyB
-    rw [if_neg hyx, add_zero] at hlap
+    rw [ite_eq_right hyx, add_zero] at hlap
     simp only [voltage]
     rw [← Finset.sum_div, hlap, mul_div_assoc]
 
@@ -146,7 +146,7 @@ theorem currentOut_voltage (hd : 1 ≤ d) {A : Finset (Site d)} {x : Site d} (hx
   have hR := reff_pos hd hx
   have hlap := green_lap' (d := d) (by omega) (insert x A) ⟨x, Finset.mem_insert_self x A⟩ x
     (Finset.mem_insert_self x A)
-  rw [if_pos rfl, green_self] at hlap
+  rw [ite_eq_left rfl, green_self] at hlap
   have hsum : ∑ a : Dir d, voltage A x (x + dirVec a) = (2 * d * -Reff A x + 1) / -Reff A x := by
     simp only [voltage]
     rw [← Finset.sum_div, hlap, green_self]
@@ -162,7 +162,7 @@ the grounded complement of `A⁺` is `-Δ_{A⁺}^{-1}(x,x)`. -/
 theorem effResistance_eq_Reff (hd : 1 ≤ d) {A : Finset (Site d)} {x : Site d} (hx : x ∉ A) :
     effResistance A x = Reff A x := by
   have h := exists_isUnitVoltage hd hx
-  rw [effResistance, dif_pos h,
+  rw [effResistance, dite_eq_left h,
     isUnitVoltage_unique hd h.choose_spec (isUnitVoltage_voltage hd hx),
     currentOut_voltage hd hx, one_div_one_div]
 

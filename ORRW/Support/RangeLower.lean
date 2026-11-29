@@ -45,9 +45,9 @@ theorem mul_prb_le_expect {N : ℕ} (hd : 0 < d) {β : ℝ} (hβ : 1 ≤ β)
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun w _ => ?_
   by_cases h : t ≤ f w
-  · rw [if_pos h, show t * (prob β w * 1) = prob β w * t by ring]
+  · rw [ite_eq_left h, show t * (prob β w * 1) = prob β w * t by ring]
     exact mul_le_mul_of_nonneg_left h (prob_pos hd hβ w).le
-  · rw [if_neg h, show t * (prob β w * 0) = 0 by ring]
+  · rw [ite_eq_right h, show t * (prob β w * 0) = 0 by ring]
     exact mul_nonneg (prob_pos hd hβ w).le (hf w)
 
 /-- A probability is the expectation of the indicator of its event. -/

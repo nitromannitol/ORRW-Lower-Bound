@@ -74,7 +74,7 @@ theorem totalWeight_zero {d n : ℕ} (β : ℝ) (w : Fin n → Dir d) :
     totalWeight β w 0 = 2 * d := by
   unfold totalWeight stepWeight
   rw [E_zero]
-  simp only [Finset.notMem_empty, if_false]
+  simp only [Finset.notMem_empty, ite_false]
   rw [Finset.sum_const]
   simp only [Finset.card_univ]
   rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]

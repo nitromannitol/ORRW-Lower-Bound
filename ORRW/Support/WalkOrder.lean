@@ -287,14 +287,14 @@ lemma key_inj (w : Fin n → Dir d) (K : ℕ) {x y : Site d}
     (h : key w K x = key w K y) : x = y := by
   unfold key at h
   by_cases hbx : x = pos w (lastNew w K x - 1) <;> by_cases hby : y = pos w (lastNew w K y - 1)
-  · rw [if_pos hbx, if_pos hby] at h
+  · rw [ite_eq_left hbx, ite_eq_left hby] at h
     have ht : lastNew w K x = lastNew w K y := by omega
     rw [hbx, hby, ht]
-  · rw [if_pos hbx, if_neg hby] at h
+  · rw [ite_eq_left hbx, ite_eq_right hby] at h
     omega
-  · rw [if_neg hbx, if_pos hby] at h
+  · rw [ite_eq_right hbx, ite_eq_left hby] at h
     omega
-  · rw [if_neg hbx, if_neg hby] at h
+  · rw [ite_eq_right hbx, ite_eq_right hby] at h
     have ht : lastNew w K x = lastNew w K y := by omega
     have hx2 : x = pos w (lastNew w K x) := (lastNew_endpoint w K x hx).resolve_left hbx
     have hy2 : y = pos w (lastNew w K y) := (lastNew_endpoint w K y hy).resolve_left hby
@@ -477,7 +477,7 @@ lemma key_arrival (hd : 0 < d) (w : Fin n → Dir d) {k j : ℕ} (hj : 1 ≤ j) 
     (hfin : k ≤ (E w n).card) (hmem : pos w (sigma w j) ∈ S w (sigma w j)) :
     key w (sigma w k) (pos w (sigma w j)) = 2 * sigma w j + 1 := by
   unfold key
-  rw [lastNew_arrival hd w hj hjk hfin hmem, if_neg]
+  rw [lastNew_arrival hd w hj hjk hfin hmem, ite_eq_right]
   intro hc
   exact pos_pred_ne w (sigma_pos w hj)
     (le_trans (sigma_mono w hjk hfin) (sigma_le_horizon w hfin)) hc.symm

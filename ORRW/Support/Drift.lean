@@ -107,7 +107,7 @@ lemma eta_snoc_of_mem (v : Fin m → Dir d) (a : Dir d)
     eta (Fin.snoc v a) (m + 1) = 0 := by
   unfold eta
   simp only [Nat.add_sub_cancel]
-  rw [if_neg]
+  rw [ite_eq_right]
   rw [E_snoc v a (le_refl m), E_snoc_succ_of_mem v a ha]
   exact lt_irrefl _
 
@@ -117,7 +117,7 @@ lemma eta_snoc_of_notMem (v : Fin m → Dir d) (a : Dir d)
     eta (Fin.snoc v a) (m + 1) = 1 := by
   unfold eta
   simp only [Nat.add_sub_cancel]
-  rw [if_pos]
+  rw [ite_eq_left]
   rw [E_snoc v a (le_refl m), E_snoc_succ, Finset.card_insert_of_notMem ha]
   omega
 
@@ -222,7 +222,7 @@ lemma drift_num_saturated (hd : 0 < d) (β : ℝ) (v : Fin m → Dir d) (h0 : nu
     have ha : s(pos v m, pos v m + dirVec a) ∈ E v m := traversed_of_nu_zero v h0 a
     have hw : stepWeight β v m a = β := by
       unfold stepWeight
-      rw [if_pos ha]
+      rw [ite_eq_left ha]
     have hE1 : E (Fin.snoc v a) (m + 1) = E v m := E_snoc_succ_of_mem v a ha
     have hS1 : S (Fin.snoc v a) (m + 1) = S v m := S_eq_of_E_eq hd _ _ hE1
     have hP1 : Phi (Fin.snoc v a) (m + 1) = 2 * (d : ℝ) * u (S v m) (pos v m + dirVec a) := by
@@ -264,7 +264,7 @@ lemma drift_num_unsaturated (hd : 0 < d) (β : ℝ) (v : Fin m → Dir d) (h0 : 
   have hPhi0 : Phi v m = 0 := by unfold Phi; rw [← hA, ← hxdef, hux]; ring
   have hgam : gamma β v m = 2 * (d : ℝ) * β * LatticeProb.h A x := by
     unfold gamma
-    rw [if_neg h0]
+    rw [ite_eq_right h0]
   -- The two kinds of step.
   set P : Dir d → Prop := fun a => s(x, x + dirVec a) ∈ E v m with hP
   have hterm_mem : ∀ a : Dir d, P a →
@@ -273,7 +273,7 @@ lemma drift_num_unsaturated (hd : 0 < d) (β : ℝ) (v : Fin m → Dir d) (h0 : 
           - (Phi (Fin.snoc v a) (m + 1) - Phi (Fin.snoc v a) m))
         = -(β * (2 * (d : ℝ) * u A (x + dirVec a))) := by
     intro a ha
-    have hw : stepWeight β v m a = β := by unfold stepWeight; rw [if_pos ha]
+    have hw : stepWeight β v m a = β := by unfold stepWeight; rw [ite_eq_left ha]
     have hE1 : E (Fin.snoc v a) (m + 1) = E v m := E_snoc_succ_of_mem v a ha
     have hS1 : S (Fin.snoc v a) (m + 1) = A := S_eq_of_E_eq hd _ _ hE1
     have hP1 : Phi (Fin.snoc v a) (m + 1) = 2 * (d : ℝ) * u A (x + dirVec a) := by
@@ -288,7 +288,7 @@ lemma drift_num_unsaturated (hd : 0 < d) (β : ℝ) (v : Fin m → Dir d) (h0 : 
           - (Phi (Fin.snoc v a) (m + 1) - Phi (Fin.snoc v a) m))
         = 2 * (d : ℝ) * β * LatticeProb.h A x := by
     intro a ha
-    have hw : stepWeight β v m a = 1 := by unfold stepWeight; rw [if_neg ha]
+    have hw : stepWeight β v m a = 1 := by unfold stepWeight; rw [ite_eq_right ha]
     have hP0 : Phi (Fin.snoc v a) m = 0 := by rw [Phi_snoc hd v a (le_refl m), hPhi0]
     rw [drift_summand, eta_snoc_of_notMem v a ha, hw, hP0,
       gamma_snoc hd β v a (le_refl m), hgam]

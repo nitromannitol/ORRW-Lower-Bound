@@ -241,7 +241,7 @@ theorem mu_eq_totalWeight (β : ℝ) (w : Fin n → Dir d) (k : ℕ) :
 /-- `σ_0 = 0`, `orrw.tex`. -/
 theorem sigma_zero (w : Fin n → Dir d) : sigma w 0 = 0 := by
   unfold sigma
-  rw [if_pos (Nat.zero_le _)]
+  rw [ite_eq_left (Nat.zero_le _)]
   exact Nat.sInf_eq_zero.mpr (Or.inl (by simp))
 
 /-- `{σ_k ≤ m} = {|E_m| ≥ k}`, `orrw.tex` (`eq:sigma-range`), for every
@@ -252,16 +252,16 @@ theorem sigma_le_iff (w : Fin n → Dir d) {k m : ℕ} (hm : m ≤ n) :
   constructor
   · intro hσ
     by_cases hk : k ≤ (E w n).card
-    · rw [if_pos hk] at hσ
+    · rw [ite_eq_left hk] at hσ
       have hne : ∃ j, j ∈ {j : ℕ | k ≤ (E w j).card} := ⟨n, hk⟩
       have hmem : sInf {j : ℕ | k ≤ (E w j).card} ∈ {j : ℕ | k ≤ (E w j).card} :=
         Nat.sInf_mem hne
       exact le_trans hmem (card_E_mono w hσ)
-    · rw [if_neg hk] at hσ
+    · rw [ite_eq_right hk] at hσ
       omega
   · intro hk
     have hkn : k ≤ (E w n).card := le_trans hk (card_E_mono w hm)
-    rw [if_pos hkn]
+    rw [ite_eq_left hkn]
     exact Nat.sInf_le hk
 
 end ORRW

@@ -192,7 +192,7 @@ lemma rep_spec {d : ℕ} {e : Sym2 (Site d)} (h : ∃ x y : Site d, e = s(x, y) 
     rcases le_total (nrm x) (nrm y) with hle | hle
     · exact ⟨(x, y), hxy, hadj, hle⟩
     · exact ⟨(y, x), by rw [hxy, Sym2.eq_swap], (adj_comm x y).mp hadj, hle⟩
-  rw [rep, dif_pos h']
+  rw [rep, dite_eq_left h']
   exact h'.choose_spec
 
 /-- Provides a canonical representative of an edge as an ordered pair of adjacent sites, so that fibre-counting arguments can speak of the edge's inner endpoint and its coordinates. -/
@@ -217,13 +217,13 @@ lemma card_slice {d : ℕ} (r : ℕ) (i : Fin d) :
     intro j
     by_cases hj : j = i
     · simp [hj]
-    · simp only [hj, if_false]
+    · simp only [hj, ite_false]
       rw [Int.card_Icc]
       omega
   rw [Finset.prod_congr rfl (fun j _ => hc j)]
   rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i)]
-  rw [if_pos rfl, one_mul]
-  rw [Finset.prod_congr rfl (fun j hj => if_neg (Finset.ne_of_mem_erase hj))]
+  rw [ite_eq_left rfl, one_mul]
+  rw [Finset.prod_congr rfl (fun j hj => ite_eq_right (Finset.ne_of_mem_erase hj))]
   rw [Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ,
     Fintype.card_fin]
 
@@ -268,7 +268,7 @@ lemma count_one_dir {d : ℕ} (F : Finset (Sym2 (Site d)))
       · subst hj
         simp
       · rw [Function.update_of_ne hj]
-        simp only [hj, if_false]
+        simp only [hj, ite_false]
         have hb : ((rep e).1 j).natAbs ≤ nrm (rep e).1 := le_nrm _ j
         have hr : nrm (rep e).1 = r := hnr e he
         rw [Finset.mem_Icc]

@@ -46,7 +46,7 @@ instance isProbabilityMeasure_initMeasure [hd : Fact (0 < d)] {β : ℝ} [hβ : 
 instance isProbabilityMeasure_initTraj [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] :
     IsProbabilityMeasure (initTraj (d := d) β) := by
   rw [initTraj]
-  exact Measure.isProbabilityMeasure_map (by fun_prop)
+  infer_instance
 
 /-- The path measure on infinite walks is a probability measure, so the almost-sure statements built from fixed-time bounds are stated with respect to a genuine measure. -/
 instance isProbabilityMeasure_pathMeasure [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] :
@@ -82,7 +82,7 @@ theorem pathMeasure_ofPath [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] (n : ℕ)
     have hset : {ω : Π _k : ℕ, Dir d | ofPath (m + 1) ω = w}
         = {ω | restr m ω = toPrefix m w} := by
       ext ω
-      simp only [Set.mem_setOf_eq, ofPath_restr]
+      simp only [Set.mem_ofPred_eq, ofPath_restr]
       constructor
       · intro h; rw [← h, toPrefix_ofPrefix]
       · intro h; rw [h, ofPrefix_toPrefix]
@@ -90,7 +90,7 @@ theorem pathMeasure_ofPath [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] (n : ℕ)
 
 /-- Evaluating the first n steps of an infinite walk is a measurable map, so events on finite prefixes can be transferred to the infinite-path measure. -/
 theorem measurable_ofPath (n : ℕ) : Measurable (ofPath (d := d) n) :=
-  measurable_pi_lambda _ fun _ => measurable_pi_apply _
+  Measurable.of_eval fun _ => measurable_pi_apply _
 
 open Classical in
 /-- **The transfer.**  Any event of the first `n` steps has the same probability
@@ -103,7 +103,7 @@ theorem pathMeasure_event [hd : Fact (0 < d)] {β : ℝ} [hβ : Fact (1 ≤ β)]
       = ⋃ w ∈ (Finset.univ.filter (fun w : Fin n → Dir d => P w)),
           {ω | ofPath n ω = w} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Finset.mem_filter, Finset.mem_univ,
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Finset.mem_filter, Finset.mem_univ,
       true_and, exists_prop]
     exact ⟨fun h => ⟨ofPath n ω, h, rfl⟩, fun ⟨w, hw, he⟩ => he ▸ hw⟩
   rw [hset, measure_biUnion_finset]

@@ -35,9 +35,9 @@ theorem ORRW.Frozen.occupation_cesaro (d : ℕ) (hd : 2 ≤ d) :
     Real.rpow_nonneg (le_of_lt hNpos) _
   have hHnn : (0 : ℝ) ≤ (if d = 2 then Real.log ((N : ℝ) + 2) else 1) := by
     by_cases h2 : d = 2
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       exact Real.log_nonneg (by linarith)
-    · rw [if_neg h2]; norm_num
+    · rw [ite_eq_right h2]; norm_num
   have hSnn : (0 : ℝ) ≤ (β - 1) ^ ((d : ℝ) / ((d : ℝ) + 1)) * (N : ℝ) ^ (1 / ((d : ℝ) + 1)) :=
     mul_nonneg (Real.rpow_nonneg (by linarith) _) hPnn
   have hH := ORRW.H_le_rpow d hd hN

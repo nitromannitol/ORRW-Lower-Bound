@@ -148,10 +148,10 @@ theorem expect_min_sigma_le (hd : 2 ≤ d) :
         = min (sigma v k) M + (if sigma v k ≤ M then 0 else 1) := by
     intro M v a
     by_cases hcase : sigma v k ≤ M
-    · rw [if_pos hcase, sigma_snoc_of_le v a hcase]; omega
+    · rw [ite_eq_left hcase, sigma_snoc_of_le v a hcase]; omega
     · push Not at hcase
       have := sigma_snoc_of_lt v a hcase
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       omega
   have hΦ0 : ∀ v : Fin 0 → Dir d, Phi v (min (sigma v k) 0) = 0 := by
     intro v
@@ -182,7 +182,7 @@ theorem expect_min_sigma_le (hd : 2 ≤ d) :
                   - Phi v (min (sigma v k) M)))) / mu β v M := by
     intro M v
     by_cases hcase : sigma v k ≤ M
-    · rw [if_pos hcase]
+    · rw [ite_eq_left hcase]
       have hzero : ∀ a : Dir d, stepWeight β v M a *
             ((Gamma β (Fin.snoc v a) (min (sigma (Fin.snoc v a) k) (M + 1))
                 - Gamma β v (min (sigma v k) M))
@@ -197,7 +197,7 @@ theorem expect_min_sigma_le (hd : 2 ≤ d) :
       rw [Finset.sum_congr rfl (fun a _ => hzero a)]
       simp
     · push Not at hcase
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       have hcongr : ∀ a : Dir d, stepWeight β v M a *
             ((Gamma β (Fin.snoc v a) (min (sigma (Fin.snoc v a) k) (M + 1))
                 - Gamma β v (min (sigma v k) M))

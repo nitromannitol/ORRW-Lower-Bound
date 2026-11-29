@@ -52,10 +52,10 @@ theorem stepWeight_mul_eta (β : ℝ) {j : ℕ} (v : Fin j → Dir d) (a : Dir d
     stepWeight β v j a * (1 + (β - 1) * eta (Fin.snoc v a) (j + 1)) = β := by
   by_cases ha : s(pos v j, pos v j + dirVec a) ∈ E v j
   · rw [ORRW.Support.eta_snoc_of_mem v a ha, show stepWeight β v j a = β by
-      unfold stepWeight; rw [if_pos ha]]
+      unfold stepWeight; rw [ite_eq_left ha]]
     ring
   · rw [ORRW.Support.eta_snoc_of_notMem v a ha, show stepWeight β v j a = 1 by
-      unfold stepWeight; rw [if_neg ha]]
+      unfold stepWeight; rw [ite_eq_right ha]]
     ring
 
 /-- One step of `eq:compensator`, evaluated: the conditional expectation of
@@ -244,8 +244,8 @@ theorem Bterm_lower (hd : 2 ≤ d) {β : ℝ} (hβ : 1 ≤ β) (z : Site d) {N :
   have hdelta : (delta0 : Site d → ℝ) (pos w j - z) = if pos w j = z then (1 : ℝ) else 0 := by
     unfold delta0
     by_cases hz : pos w j = z
-    · rw [if_pos (by rw [hz]; abel), if_pos hz]
-    · rw [if_neg (fun hc => hz (by have := sub_eq_zero.mp hc; exact this)), if_neg hz]
+    · rw [ite_eq_left (by rw [hz]; abel), ite_eq_left hz]
+    · rw [ite_eq_right (fun hc => hz (by have := sub_eq_zero.mp hc; exact this)), ite_eq_right hz]
   have hQnn : 0 ≤ Q^[R] (delta0 : Site d → ℝ) (pos w j - z) := iterate_delta0_nonneg R _
   have hQle : Q^[R] (delta0 : Site d → ℝ) (pos w j - z)
       ≤ greenConst d * (R : ℝ) ^ (-(d : ℝ) / 2) := iterate_delta0_sup_bound hd0 hR _
@@ -380,13 +380,13 @@ theorem occupation_bound_R (hd : 2 ≤ d) {β : ℝ} (hβ : 1 ≤ β) (z : Site 
   -- assemble
   have hHnn : (0 : ℝ) ≤ (if d = 2 then Real.log ((R : ℝ) + 1) else 1) := by
     by_cases h2 : d = 2
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       have h1 : (1 : ℝ) ≤ (R : ℝ) + 1 := by
         have : (1 : ℝ) ≤ (R : ℝ) := by exact_mod_cast hR
         linarith
       have := Real.log_le_log (by norm_num) h1
       simpa using this
-    · rw [if_neg h2]; norm_num
+    · rw [ite_eq_right h2]; norm_num
   have hrpow : (0 : ℝ) ≤ (R : ℝ) ^ (-(d : ℝ) / 2) := Real.rpow_nonneg (Nat.cast_nonneg R) _
   have hkh : (k : ℝ) ≤ (h : ℝ) := by
     have : k ≤ h := by omega
@@ -461,7 +461,7 @@ lemma H_le_rpow (d : ℕ) (hd : 2 ≤ d) {N : ℕ} (hN : 1 ≤ N) :
   have hN1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
   by_cases h2 : d = 2
   · subst h2
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have he : (1 : ℝ) / (((2 : ℕ) : ℝ) + 1) = 1 / 3 := by norm_num
     rw [he]
     have hy : (0 : ℝ) < (N : ℝ) + 2 := by linarith
@@ -483,7 +483,7 @@ lemma H_le_rpow (d : ℕ) (hd : 2 ≤ d) {N : ℕ} (hN : 1 ≤ N) :
         _ = 2 := e8
     have hnn : (0 : ℝ) ≤ (N : ℝ) ^ ((1 : ℝ) / 3) := Real.rpow_nonneg (by linarith) _
     nlinarith [h1, h2', h3, h4, hnn]
-  · rw [if_neg h2]
+  · rw [ite_eq_right h2]
     have hexp : (0 : ℝ) ≤ 1 / ((d : ℝ) + 1) := by positivity
     have : (1 : ℝ) ≤ (N : ℝ) ^ (1 / ((d : ℝ) + 1)) := Real.one_le_rpow hN1 hexp
     linarith

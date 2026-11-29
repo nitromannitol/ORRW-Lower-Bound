@@ -38,7 +38,7 @@ theorem ORRW.Frozen.displacement_ae {d : ℕ} [hd0 : Fact (0 < d)] (hd : 2 ≤ d
   obtain ⟨c, hc, hae0⟩ := ORRW.Frozen.range_ae (d := d) hd
   refine ⟨c ^ ((1 : ℝ) / (d : ℝ)) / 4, by positivity, ?_⟩
   intro β hβ
-  haveI : Fact (1 ≤ β) := ⟨hβ⟩
+  have : Fact (1 ≤ β) := ⟨hβ⟩
   have hae := hae0 β hβ
   set A : ℝ := c ^ ((1 : ℝ) / (d : ℝ)) * β ^ (-((1 : ℝ) / ((d : ℝ) + 1))) with hA
   have hApos : 0 < A := by

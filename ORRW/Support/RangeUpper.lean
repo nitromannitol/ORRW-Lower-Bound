@@ -119,8 +119,8 @@ theorem range_one_step {d m : ℕ} (hd : 0 < d) (hm : 1 ≤ m) {β : ℝ} (hβ :
     rw [R_snoc_succ]
     by_cases ha : a ∈ A
     · have hnot : s(pos v m, pos v m + dirVec a) ∉ E v m := (Finset.mem_filter.mp ha).2
-      have hsw : stepWeight β v m a = 1 := by unfold stepWeight; rw [if_neg hnot]
-      rw [hsw, if_pos ha, one_mul, one_mul]
+      have hsw : stepWeight β v m a = 1 := by unfold stepWeight; rw [ite_eq_right hnot]
+      rw [hsw, ite_eq_left ha, one_mul, one_mul]
       have hc : ((insert (pos v m + dirVec a) (R v m)).card : ℝ) ≤ ((R v m).card : ℝ) + 1 := by
         exact_mod_cast Finset.card_insert_le (pos v m + dirVec a) (R v m)
       linarith
@@ -129,7 +129,7 @@ theorem range_one_step {d m : ℕ} (hd : 0 < d) (hm : 1 ≤ m) {β : ℝ} (hβ :
         exact ha (Finset.mem_filter.mpr ⟨Finset.mem_univ a, hc⟩)
       have hmem : pos v m + dirVec a ∈ R v m :=
         mem_E_endpoint v hE (Sym2.mem_mk_right _ _)
-      rw [Finset.insert_eq_self.mpr hmem, if_neg ha]
+      rw [Finset.insert_eq_self.mpr hmem, ite_eq_right ha]
       linarith
   have hind : ∑ a : Dir d, (if a ∈ A then (1 : ℝ) else 0) = (A.card : ℝ) := by
     rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul, mul_one]
