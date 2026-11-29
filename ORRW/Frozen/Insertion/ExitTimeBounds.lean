@@ -26,8 +26,8 @@ Modelling decisions.
   powers of the cardinality cast to `ℝ`.
 -/
 import ORRW.Basic
-import LatticeProb.Walk.Dirichlet
-import LatticeProb.Walk.ExitTime
+import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.ExitTime
 
 open LatticeProb
 

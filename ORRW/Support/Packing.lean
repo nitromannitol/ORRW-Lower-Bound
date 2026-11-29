@@ -21,7 +21,7 @@ paper's proof.
 -/
 import Mathlib
 import ORRW.Basic
-import LatticeProb.Walk.Dirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
 
 open LatticeProb
 

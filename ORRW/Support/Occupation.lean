@@ -13,9 +13,9 @@ import Mathlib
 import ORRW.Potential
 import ORRW.Support.Drift
 import ORRW.Support.Conditioning
-import LatticeProb.Walk.Poisson
+import LatticeProb.Walk.SimpleRandomWalkKernels.Poisson
 import ORRW.Support.NewEdges
-import LatticeProb.Walk.GreenBounds
+import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
 import ORRW.Support.Return
 
 open LatticeProb

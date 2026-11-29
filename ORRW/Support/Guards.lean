@@ -13,7 +13,7 @@ library's `pathEdges` and `pathRange`, so each lemma below about them is the
 library lemma, restated under the `ORRW` names.
 -/
 import Mathlib
-import LatticeProb.Walk.Path
+import LatticeProb.Walk.SimpleRandomWalkKernels.Path
 import ORRW.Basic
 
 set_option autoImplicit false

@@ -15,7 +15,7 @@ The displacement bound is the paper's as well: on the event
 Nothing in this file is frozen.
 -/
 import ORRW.Support.RangeLower
-import LatticeProb.Walk.RangeBox
+import LatticeProb.Walk.SimpleRandomWalkKernels.RangeBox
 
 open LatticeProb
 

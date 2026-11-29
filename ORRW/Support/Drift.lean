@@ -17,8 +17,8 @@ Nothing here is frozen.  The file has three parts.
 * The drift bound itself, `eq:drift`.
 -/
 import ORRW.Potential
-import LatticeProb.Walk.Harmonic
-import LatticeProb.Walk.ResistancePacking
+import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+import LatticeProb.Walk.SimpleRandomWalkKernels.ResistancePacking
 
 open LatticeProb
 

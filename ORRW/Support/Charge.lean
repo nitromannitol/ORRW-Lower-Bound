@@ -19,7 +19,7 @@ Nothing here is frozen.  The parts are
 * the assembly with `lem:walk-order` and `lem:insertion`.
 -/
 import ORRW.Support.WalkOrder
-import LatticeProb.Walk.InsertionSum
+import LatticeProb.Walk.SimpleRandomWalkKernels.InsertionSum
 
 open LatticeProb
 

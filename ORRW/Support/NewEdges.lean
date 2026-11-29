@@ -11,7 +11,7 @@ traversed incident edge (`orrw.tex`), which is what bounds
 `κ_j = 4dβ/μ_j` above by `4d`.
 -/
 import Mathlib
-import LatticeProb.Walk.Lazy
+import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
 import ORRW.Potential
 import ORRW.Support.WalkOrder
 

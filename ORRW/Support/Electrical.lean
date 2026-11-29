@@ -17,9 +17,9 @@ is `-Δ_{A⁺}^{-1}(x,x)`, and the Dirichlet principle: every voltage that is `1
 `A⁺` has energy at least `1 / Reff`, with equality for the unit voltage.
 -/
 import ORRW.Basic
-import LatticeProb.Walk.Dirichlet
-import LatticeProb.Walk.Harmonic
-import LatticeProb.Walk.Energy
+import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
 import ORRW.Frozen.Insertion.OnePointInsertion
 
 open LatticeProb Finset

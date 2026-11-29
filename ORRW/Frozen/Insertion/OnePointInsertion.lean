@@ -30,8 +30,8 @@ Modelling decisions.
   `670`, so they are asserted here rather than left to the reader.
 -/
 import ORRW.Basic
-import LatticeProb.Walk.Dirichlet
-import LatticeProb.Walk.Harmonic
+import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
 
 open LatticeProb
 

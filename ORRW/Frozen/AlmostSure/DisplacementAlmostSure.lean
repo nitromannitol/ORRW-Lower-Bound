@@ -18,7 +18,7 @@ Modelling decisions.
   `prop-displacement` uses, evaluated along `ORRW.ofPath n`.
 -/
 import ORRW.Frozen.AlmostSure.RangeAlmostSure
-import LatticeProb.Walk.RangeBox
+import LatticeProb.Walk.SimpleRandomWalkKernels.RangeBox
 
 open MeasureTheory ProbabilityTheory Finset Preorder Filter Real Asymptotics
 open scoped ENNReal

@@ -54,7 +54,7 @@ Modelling decisions.
   asserted positive; `β^{-1/(d+1)}` and `n^{1/(d+1)}` are `Real.rpow` powers,
   while `(2r+1)^{d+1}` is a natural power.
 -/
-import LatticeProb.Walk.Dirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
 import ORRW.Support.Displacement
 
 open ORRW Finset

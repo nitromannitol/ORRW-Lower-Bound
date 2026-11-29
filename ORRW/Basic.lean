@@ -21,7 +21,7 @@ the first `n` steps, so no infinite-horizon measure is needed and no
 measurability side condition can be silently dropped.
 -/
 import Mathlib
-import LatticeProb.Walk.Basic
+import LatticeProb.Walk.SimpleRandomWalkKernels.Basic
 
 namespace ORRW
 

@@ -6,7 +6,7 @@ The frozen statement `ORRW/Frozen/Occupation/LazyGreen.lean` names them with
 the `ORRW` prefix, so they are re-exported here under the `ORRW` namespace.
 The modelling conventions W-001 to W-003 are recorded in the library module.
 -/
-import LatticeProb.Walk.Lazy
+import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
 import ORRW.Basic
 
 namespace ORRW

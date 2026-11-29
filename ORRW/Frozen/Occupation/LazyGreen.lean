@@ -85,7 +85,7 @@ left-hand side is at least `1` for suitable `x, y` and the bound forces
 right-hand sides are `C/4`, `C log 5` and `4·2^{3/2}·2 ≈ 22.6`, all finite and
 positive.
 -/
-import LatticeProb.Walk.GreenBounds
+import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
 import ORRW.Library
 
 open ORRW Finset

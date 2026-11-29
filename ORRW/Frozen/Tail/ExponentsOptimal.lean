@@ -34,7 +34,7 @@ Modelling decisions.
   `ORRW.Frozen.range_lower_bound`, so the three clauses can be composed with it
   without a translation lemma.
 -/
-import LatticeProb.Walk.Dirichlet
+import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
 import ORRW.Support.RangeUpper
 
 open ORRW Finset
