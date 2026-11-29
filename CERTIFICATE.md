@@ -16,13 +16,13 @@ see [VERIFICATION.md](VERIFICATION.md) for the correspondence and its limits.
 
 | | |
 |---|---|
-| Lean toolchain | `leanprover/lean4:v4.32.0` |
-| Mathlib revision | `81a5d257c8e410db227a6665ed08f64fea08e997` |
+| Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
+| Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/orrw.tex`) SHA-256 | `cd913b195b6a2e4992eae367952beaba3a065ff2b0e7aaa9b794ab69e7b5781a` |
-| Lean sources and build configuration SHA-256 | `fc36d0acdbd80edc2b4b8a68a79e793c414e9418495fa5b4571d147608bc21f0` |
+| Lean sources and build configuration SHA-256 | `f4fda19d585909aba40f098a4f0806eb6ac4e96d29ed5e97fc22486dced05024` |
 | Build | succeeded |
 | Build warnings | 0 |
-| Generated | 2026-11-24 |
+| Generated | 2026-11-29 |
 
 ## Reproducing it
 
