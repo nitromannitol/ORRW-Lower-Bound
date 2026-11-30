@@ -51,7 +51,9 @@ The occupation estimates have separate declarations for the interval bound,
 the introductory occupation bound, and the time-averaged corollary.
 The last is weaker in its dependence on reinforcement than the display
 `eq:cesaro`; see VERIFICATION.md. Proposition `prop:displacement` has separate
-finite-horizon and almost-sure declarations.
+finite-horizon and almost-sure declarations. For its untruncated expected exit time,
+[`ORRW.lintegral_boxExitTime_le`](ORRW/Support/PathExitTime.lean) passes the uniform
+truncated bound to the survival sum on the infinite-path law.
 
 ### The infinite-path law
 
