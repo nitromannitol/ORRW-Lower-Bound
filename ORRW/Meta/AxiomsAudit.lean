@@ -2,6 +2,7 @@ import ORRW.MainTheorems
 import ORRW.Support.Electrical
 import ORRW.Support.CesaroSharp
 import ORRW.Support.PathExitTime
+import ORRW.Support.PathSupermartingale
 import ORRW.Support.DisplacementLiminf
 
 /-!
@@ -15,7 +16,8 @@ Nothing is assumed in this development: no theorem takes a cited result as a
 hypothesis, and no `axiom` is declared.  `ORRW/Certificate.lean` prints the
 axioms of all 24 registered statements. The electrical form of Lemma 2.2,
 display `eq:cesaro`, the full exit-time bound, and the common-constant
-form of Proposition 6.1 are reported below as well.
+form of Proposition 6.1 are reported below as well. The path supermartingale and
+position-history filtration of Lemma 3.1 are also included.
 
 This file is not imported by the library root; the report runs when it is built
 explicitly (`lake build ORRW.Meta.AxiomsAudit`), as continuous integration
@@ -30,3 +32,15 @@ does on every push.
 #print axioms ORRW.occupation_cesaro_sharp
 #print axioms ORRW.lintegral_boxExitTime_le
 #print axioms ORRW.displacement_and_exit_time
+#print axioms ORRW.pos_ofPath_eq_pathPos
+#print axioms ORRW.pathFiltration
+#print axioms ORRW.pathFiltration_eq_comap_positions
+#print axioms ORRW.prefixPotential
+#print axioms ORRW.pathPotential
+#print axioms ORRW.pathPotential_stronglyAdapted
+#print axioms ORRW.pathMeasure_map_ofPath
+#print axioms ORRW.integrable_comp_ofPath
+#print axioms ORRW.prefixPotential_step_le
+#print axioms ORRW.integral_comp_ofPath
+#print axioms ORRW.pathPotential_setIntegral_succ_le
+#print axioms ORRW.path_supermartingale
