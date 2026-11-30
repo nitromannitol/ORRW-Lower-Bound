@@ -19,7 +19,8 @@ variable {d : ℕ}
 /-- The position after `n` steps on a path of directions. -/
 def pathPos (n : ℕ) (ω : ℕ → Dir d) : Site d := pos (ofPath n ω) n
 
-private theorem pos_ofPath_eq_pathPos (ω : ℕ → Dir d) {n j : ℕ} (hj : j ≤ n) :
+/-- Positions within a prefix agree with the positions on the infinite path. -/
+theorem pos_ofPath_eq_pathPos (ω : ℕ → Dir d) {n j : ℕ} (hj : j ≤ n) :
     pos (ofPath n ω) j = pathPos j ω := by
   induction n with
   | zero =>
