@@ -53,7 +53,12 @@ The last is weaker in its dependence on reinforcement than the display
 `eq:cesaro`; see VERIFICATION.md. Proposition `prop:displacement` has separate
 finite-horizon and almost-sure declarations. For its untruncated expected exit time,
 [`ORRW.lintegral_boxExitTime_le`](ORRW/Support/PathExitTime.lean) passes the uniform
-truncated bound to the survival sum on the infinite-path law.
+truncated bound to the survival sum on the infinite-path law. The unfrozen
+[`ORRW.displacement_and_exit_time`](ORRW/Support/DisplacementLiminf.lean) states
+all three clauses of [Proposition 6.1](paper/orrw.tex#L863) with one constant
+`C ≥ 1` and a literal extended-real liminf. Its fixed-time expectation uses
+the audited finite-history carrier; its liminf uses the infinite-path law and
+the maximum over indices `j ≤ n`.
 
 ### The infinite-path law
 

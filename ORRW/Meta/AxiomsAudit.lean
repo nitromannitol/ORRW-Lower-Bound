@@ -2,6 +2,7 @@ import ORRW.MainTheorems
 import ORRW.Support.Electrical
 import ORRW.Support.CesaroSharp
 import ORRW.Support.PathExitTime
+import ORRW.Support.DisplacementLiminf
 
 /-!
 # Axioms audit
@@ -13,8 +14,8 @@ foundational axioms of Mathlib: `propext`, `Classical.choice`, `Quot.sound`.
 Nothing is assumed in this development: no theorem takes a cited result as a
 hypothesis, and no `axiom` is declared.  `ORRW/Certificate.lean` prints the
 axioms of all 24 registered statements. The electrical form of Lemma 2.2,
-display `eq:cesaro`, and the full exit-time bound of Proposition 6.1 are
-reported below as well.
+display `eq:cesaro`, the full exit-time bound, and the common-constant
+form of Proposition 6.1 are reported below as well.
 
 This file is not imported by the library root; the report runs when it is built
 explicitly (`lake build ORRW.Meta.AxiomsAudit`), as continuous integration
@@ -28,3 +29,4 @@ does on every push.
 #print axioms ORRW.Electrical.one_point_insertion_electrical
 #print axioms ORRW.occupation_cesaro_sharp
 #print axioms ORRW.lintegral_boxExitTime_le
+#print axioms ORRW.displacement_and_exit_time

@@ -33,9 +33,11 @@ Lean indexes each such edge once by a site and a positive coordinate direction.
   displacement theorems use that measure and prove eventual lower bounds,
   which imply the paper's liminf bounds.
 - **Exit times.** The displacement theorem bounds every finite partial sum of
-  exit-time tail probabilities. Monotone convergence gives the paper's expected
-  exit time. This passage is a correspondence argument; the frozen export is
-  the finite-horizon statement.
+  exit-time tail probabilities in the older frozen finite-horizon statement.
+  The proved provider `ORRW.lintegral_boxExitTime_le` bounds the untruncated
+  expected exit time under the infinite-path law. The combined theorem
+  `ORRW.displacement_and_exit_time` uses this bound and states the literal
+  displacement liminf in the extended reals with the same constant.
 - **Exit-time normalization.** The paper and Lean define `u_A = -Δ_A⁻¹ 1`.
   For the discrete-time simple random walk of the paper, `2d u_A(x)` is the
   expected exit time. The header of the library module
