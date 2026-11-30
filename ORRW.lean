@@ -51,6 +51,7 @@ import ORRW.Support.OptionalStopping
 import ORRW.Support.Packing
 import ORRW.Support.PathExitTime
 import ORRW.Support.PathSupermartingale
+import ORRW.Support.PathTimeCharge
 import ORRW.Support.RangeLower
 import ORRW.Support.RangeTail
 import ORRW.Support.RangeUpper
