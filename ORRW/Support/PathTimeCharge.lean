@@ -79,7 +79,7 @@ private theorem stopped_at_zero {α : Type*} (u : ℕ → (ℕ → Dir d) → α
     (ζ : (ℕ → Dir d) → WithTop ℕ) (ω : ℕ → Dir d) : stoppedProcess u ζ 0 ω = u 0 ω :=
   stoppedProcess_eq_of_le (show ((0 : ℕ) : WithTop ℕ) ≤ ζ ω from bot_le)
 
-/-- The exponential-moment and tail bounds of Lemma 4.1 on the canonical path law.
+/-- The exponential-moment and tail bounds of Lemma 5.1 on the canonical path law.
 The process is stopped at the given stopping time, and the estimate applies at each
 finite horizon, including on paths where the stopping time is infinite. -/
 theorem path_time_versus_charge (hd : 1 ≤ d) {β : ℝ} (hβ : 1 ≤ β)

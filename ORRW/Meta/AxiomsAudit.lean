@@ -19,7 +19,7 @@ axioms of all 24 registered statements. The electrical form of Lemma 2.2,
 display `eq:cesaro`, the full exit-time bound, and the common-constant
 form of Proposition 6.1 are reported below as well. The path supermartingale and
 position-history filtration of Lemma 3.1 and the stopped exponential moment
-of Lemma 4.1 are also included.
+of Lemma 5.1 are also included.
 
 This file is not imported by the library root; the report runs when it is built
 explicitly (`lake build ORRW.Meta.AxiomsAudit`), as continuous integration
