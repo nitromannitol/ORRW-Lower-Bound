@@ -1,21 +1,6 @@
-# Once-reinforced random walk on ℤ<sup>d</sup> has range exponent at least d/(d+1)
-
-[![CI](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/build.yml)
-[![Comparator audit](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/comparator.yml)
-
-A Lean 4 formalization of the paper
-
-> Ahmed Bou-Rabee and Yuval Peres,
-> [*Once-reinforced random walk on `ℤ^d` has range exponent at least `d/(d+1)`*](https://arxiv.org/abs/2610.00090),
-> arXiv:2610.00090 (2026).
-
-Once-reinforced random walk on `ℤᵈ` is a nearest-neighbour walk that prefers the edges it has
-already crossed. The paper proves that, in every dimension `d ≥ 2` and for every strength `β ≥ 1` of
-the reinforcement, the walk visits at least of order `n^{d/(d+1)}` sites by time `n`, in expectation and with a
-stretched-exponential tail. It also bounds the expected time spent at each site. Every theorem, lemma
-and proposition of the paper is proved in Lean, with no assumption: the results of other works that
-the proofs use are proved here or come from mathlib or Lattice-Probability. The proofs use only the
-standard axioms of Lean.
+# A once-reinforced random walk traverses edges with weight one until it first crosses them. After that their weight is $\beta\geq 1$. The walk chooses an edge in proportion to its weight.
+In dimension $d\geq 2$, by time $n$ the walk visits at least order $n^{d/(d+1)}$ sites in expectation, with a stretched-exponential bound on the lower tail.
+The paper also bounds the expected time spent at each site. Lean proves every numbered result under the paper's hypotheses.
 
 ## The paper
 
