@@ -116,6 +116,11 @@ Four further statements check basic facts about the Lean model; the paper does n
 - **Not formalized.** The survey of related work, the simulations, the figures and the open
   questions.
 
+The canonical path also supports [the first-crossing stopping time](ORRW/Support/PathFirstCrossing.lean),
+[the visited-site ordering of Lemma 3.2](ORRW/Support/PathInsertionOrder.lean),
+[the all-times charge bound of Proposition 3.3](ORRW/Support/PathCharge.lean),
+and [the first-crossing tail of Proposition 5.2](ORRW/Support/PathFirstCrossingTail.lean).
+
 [`CORRESPONDENCE.md`](CORRESPONDENCE.md) and [`VERIFICATION.md`](VERIFICATION.md) record every
 difference in formulation between the paper and the Lean statements.
 

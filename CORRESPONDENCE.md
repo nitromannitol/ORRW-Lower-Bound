@@ -92,10 +92,23 @@ stopping time. Every finite direction word has positive probability,
 so the almost sure bounds on the stopped potential and charge yield
 the corresponding finite-word bounds.
 
-`prop:charge` says "almost surely" and is formalized directly, because it is
-rendered for every direction word, which is strictly stronger than for almost
-every one.  `tools/check_coverage.py` confirms that every theorem, lemma and
-proposition in the paper is claimed by a node.
+[`ORRW.pathSigma_isStoppingTime`](ORRW/Support/PathFirstCrossing.lean)
+proves that the first time with `k` crossed edges is a stopping time for the
+position filtration. It takes value `⊤` if the path never reaches `k` edges.
+[`ORRW.path_insertion_order`](ORRW/Support/PathInsertionOrder.lean) proves
+[Lemma 3.2](paper/orrw.tex#L632) for the visited range at a finite crossing,
+with both saturation inclusions and the distinct saturated arrival sites.
+
+[`ORRW.pathCharge_succ`](ORRW/Support/PathCharge.lean) gives the recurrence in
+[`eq:C-def`](paper/orrw.tex#L588) on the canonical path. The finite-word
+bound yields [`ORRW.pathCharge_le_ae`](ORRW/Support/PathCharge.lean), the
+[Proposition 3.3](paper/orrw.tex#L669) bound on one almost-sure event for all
+times. [`ORRW.pathSigma_tail`](ORRW/Support/PathFirstCrossingTail.lean) proves
+[Proposition 5.2](paper/orrw.tex#L792) on that path law with the printed
+threshold `8 * C * β * k ^ (1 + 1 / d)`.
+
+`tools/check_coverage.py` confirms that every theorem, lemma and proposition
+in the paper is claimed by a node.
 
 ### Where each ruling is written down
 

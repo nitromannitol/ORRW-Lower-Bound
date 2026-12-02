@@ -1,7 +1,10 @@
 import ORRW.MainTheorems
 import ORRW.Support.Electrical
 import ORRW.Support.CesaroSharp
+import ORRW.Support.PathCharge
 import ORRW.Support.PathExitTime
+import ORRW.Support.PathFirstCrossingTail
+import ORRW.Support.PathInsertionOrder
 import ORRW.Support.PathSupermartingale
 import ORRW.Support.PathTimeCharge
 import ORRW.Support.DisplacementLiminf
@@ -19,7 +22,8 @@ axioms of all 24 registered statements. The electrical form of Lemma 2.2,
 display `eq:cesaro`, the full exit-time bound, and the common-constant
 form of Proposition 6.1 are reported below as well. The path supermartingale and
 position-history filtration of Lemma 3.1 and the stopped exponential moment
-of Lemma 5.1 are also included.
+of Lemma 5.1 are also included, along with the first-crossing stopping time,
+Lemma 3.2, and Propositions 3.3 and 5.2 on the path law.
 
 This file is not imported by the library root; the report runs when it is built
 explicitly (`lake build ORRW.Meta.AxiomsAudit`), as continuous integration
@@ -51,3 +55,10 @@ does on every push.
 #print axioms ORRW.stoppedClock
 #print axioms ORRW.coe_stoppedClock
 #print axioms ORRW.path_time_versus_charge
+#print axioms ORRW.pathSigma_isStoppingTime
+#print axioms ORRW.pathEdgeSet_card_pathSigma
+#print axioms ORRW.path_insertion_order
+#print axioms ORRW.Gamma_ofPath_eq_pathCharge
+#print axioms ORRW.pathCharge_succ
+#print axioms ORRW.pathCharge_le_ae
+#print axioms ORRW.pathSigma_tail

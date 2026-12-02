@@ -49,7 +49,11 @@ import ORRW.Support.Occupation
 import ORRW.Support.Optimize
 import ORRW.Support.OptionalStopping
 import ORRW.Support.Packing
+import ORRW.Support.PathCharge
 import ORRW.Support.PathExitTime
+import ORRW.Support.PathFirstCrossing
+import ORRW.Support.PathFirstCrossingTail
+import ORRW.Support.PathInsertionOrder
 import ORRW.Support.PathSupermartingale
 import ORRW.Support.PathTimeCharge
 import ORRW.Support.RangeLower
