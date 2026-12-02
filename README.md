@@ -2,6 +2,9 @@
 In dimension $d\geq 2$, by time $n$ the walk visits at least order $n^{d/(d+1)}$ sites in expectation, with a stretched-exponential bound on the lower tail.
 The paper also bounds the expected time spent at each site. Lean proves every numbered result under the paper's hypotheses.
 
+[![CI](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/build.yml)
+[![Comparator audit](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ORRW-Lower-Bound/actions/workflows/comparator.yml)
+
 ## The paper
 
 *Once-reinforced random walk* on `ℤᵈ` starts at the origin. Every edge has weight `1` until the walk
