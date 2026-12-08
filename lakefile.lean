@@ -5,7 +5,7 @@ open Lake DSL
 package «orrw_formalization» where
 
 require «lattice-probability» from git
-  "https://github.com/nitromannitol/Lattice-Probability.git" @ "18251d7f903ce84ec233fbac1a274ead9ca2029a"
+  "https://github.com/nitromannitol/Lattice-Probability.git" @ "1edd3ce0355bcf7d5edea3d2947dd19d64737c28"
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4" @ "065356127b1dc0016f66b7283ce0ce2c4055aa55"
