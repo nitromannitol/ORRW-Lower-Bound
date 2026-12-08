@@ -8,8 +8,12 @@ into `{|R_n| < k/d}`.
 
 Nothing in this file is frozen.
 -/
-import ORRW.Support.RangeLower
-import ORRW.Frozen.Tail.SigmaTail
+module
+
+public import ORRW.Support.RangeLower
+public import ORRW.Frozen.Tail.SigmaTail
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

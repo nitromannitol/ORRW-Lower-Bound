@@ -10,9 +10,13 @@ The supremum over sites is a universal quantifier over sites inside the scope of
 `ORRW.Frozen.occupation_cesaro`. The proof is the paper's: the interval estimate
 `ORRW.Frozen.occupation` with `m = 0` and `h = n`, and `ORRW.H_le_rpow` for the logarithm.
 -/
-import ORRW.Basic
-import ORRW.Support.Occupation
-import ORRW.Frozen.Occupation.Occupation
+module
+
+public import ORRW.Basic
+public import ORRW.Support.Occupation
+public import ORRW.Frozen.Occupation.Occupation
+
+@[expose] public section
 
 open ORRW Finset
 

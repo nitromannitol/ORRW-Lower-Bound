@@ -18,8 +18,12 @@ Nothing here is frozen.  The parts are
 
 * the assembly with `lem:walk-order` and `lem:insertion`.
 -/
-import ORRW.Support.WalkOrder
-import LatticeProb.Walk.SimpleRandomWalkKernels.InsertionSum
+module
+
+public import ORRW.Support.WalkOrder
+public import LatticeProb.Walk.SimpleRandomWalkKernels.InsertionSum
+
+@[expose] public section
 
 open LatticeProb
 
@@ -85,7 +89,6 @@ lemma h_mono (hd : 0 < d) {A B : Finset (Site d)} (hAB : A ⊆ B) (x : Site d) :
   have h3 : ∑ a : Dir d, u A (x + dirVec a) ≤ ∑ a : Dir d, u B (x + dirVec a) :=
     Finset.sum_le_sum fun a _ => u_mono hd hAB _
   linarith
-
 
 /-! ### The charge as a sum over the new-edge times -/
 
@@ -214,6 +217,5 @@ lemma nu_sigma_pred_ne_zero (hd : 0 < d) (w : Fin n → Dir d) {j : ℕ} (hj : 1
     rw [hstep]
     exact hm2
   exact edge_new_at_sigma w hj hfin hedge
-
 
 end ORRW.Support

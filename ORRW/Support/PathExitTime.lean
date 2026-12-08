@@ -1,5 +1,9 @@
-import ORRW.Support.AlmostSure
-import ORRW.Support.Displacement
+module
+
+public import ORRW.Support.AlmostSure
+public import ORRW.Support.Displacement
+
+@[expose] public section
 
 /-!
 # Exit times on the infinite ORRW path space

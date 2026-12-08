@@ -1,5 +1,9 @@
-import ORRW.Support.PathSupermartingale
-import Mathlib.MeasureTheory.Function.FactorsThrough
+module
+
+public import ORRW.Support.PathSupermartingale
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+
+@[expose] public section
 
 /-!
 # Finite-prefix bridges for path processes

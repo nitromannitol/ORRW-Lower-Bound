@@ -1,5 +1,9 @@
-import ORRW.Support.PathFirstCrossing
-import ORRW.Frozen.Tail.SigmaTail
+module
+
+public import ORRW.Support.PathFirstCrossing
+public import ORRW.Frozen.Tail.SigmaTail
+
+@[expose] public section
 
 /-!
 # Tail of the first crossing time

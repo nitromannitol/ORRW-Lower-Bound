@@ -13,8 +13,12 @@ two `Finset` sums over the word space, and it follows from a single pointwise
 one-step estimate against the step rule of `ORRW/Basic.lean`, which is
 `timeCharge_step_core` below.  Nothing in this file is frozen.
 -/
-import ORRW.Potential
-import ORRW.Support.Return
+module
+
+public import ORRW.Potential
+public import ORRW.Support.Return
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,9 @@
-import ORRW.Support.PathFirstCrossing
-import ORRW.Frozen.Potential.InsertionOrder
+module
+
+public import ORRW.Support.PathFirstCrossing
+public import ORRW.Frozen.Potential.InsertionOrder
+
+@[expose] public section
 
 /-!
 # Ordering the range of an infinite path

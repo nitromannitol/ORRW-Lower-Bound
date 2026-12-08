@@ -49,8 +49,12 @@ Modelling decisions.
   assumed because it is what makes `ORRW.S` faithful (ruling P-002); it does not
   force the conclusion.
 -/
-import ORRW.Potential
-import ORRW.Support.WalkOrder
+module
+
+public import ORRW.Potential
+public import ORRW.Support.WalkOrder
+
+@[expose] public section
 
 open ORRW Finset
 

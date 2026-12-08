@@ -25,9 +25,13 @@ Modelling decisions.
 * Ruling F-304 (`M ≥ 1`).  The paper's hypothesis is kept even though the case
   `M = 0` is an empty sum.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.ResistancePacking
-import ORRW.Basic
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ResistancePacking
+public import ORRW.Basic
+
+@[expose] public section
 
 open LatticeProb
 

@@ -1,6 +1,10 @@
-import ORRW.Support.PathSupermartingale
-import ORRW.Support.WalkOrder
-import Mathlib.Probability.Process.Stopping
+module
+
+public import ORRW.Support.PathSupermartingale
+public import ORRW.Support.WalkOrder
+public import Mathlib.Probability.Process.Stopping
+
+@[expose] public section
 
 /-!
 # First crossings on the infinite ORRW path space

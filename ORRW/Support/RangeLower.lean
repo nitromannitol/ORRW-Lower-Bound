@@ -5,7 +5,11 @@ range.  Markov's inequality inverts the optional-stopping bound
 
 Nothing in this file is frozen.
 -/
-import ORRW.Support.OptionalStopping
+module
+
+public import ORRW.Support.OptionalStopping
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

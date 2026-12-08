@@ -11,9 +11,13 @@ identifies its finite-dimensional marginals with `ORRW.prob`.
 Nothing here is frozen; the files of `ORRW/Frozen/AlmostSure/` state what the paper
 claims.
 -/
-import Mathlib
-import ORRW.Basic
-import ORRW.Support.Guards
+module
+
+public import Mathlib
+public import ORRW.Basic
+public import ORRW.Support.Guards
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Finset Preorder
 open scoped ENNReal
@@ -140,7 +144,6 @@ theorem pathMeasure_restr_eq_bind [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] (n
   rw [hset2, ← Measure.map_apply (measurable_frestrictLe (X := fun _ : ℕ => Dir d) n)
     (measurableSet_singleton x), hmap]
 
-
 /-- One step of `partialTraj`, evaluated at a single word.  `IicProdIoc` is a
 measurable equivalence when `a ≤ b`, so the preimage of a singleton is a
 singleton, and the product measure factors. -/
@@ -170,7 +173,6 @@ theorem partialTraj_step_singleton [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] (
       (Nat.le_succ n)).toEquiv.eq_symm_apply.symm
   rw [hpre, Measure.prod_prod,
     Kernel.map_apply _ (MeasurableEquiv.piSingleton (X := fun _ : ℕ => Dir d) n).measurable y]
-
 
 /-- The one-step measure at a single letter is its mass function. -/
 theorem stepMeasure_singleton (β : ℝ) (n : ℕ) (y : Π _i : Iic n, Dir d) (b : Dir d) :
@@ -308,7 +310,6 @@ theorem bind_partialTraj_eval [Fact (0 < d)] {β : ℝ} [Fact (1 ≤ β)] :
       · exact le_trans zero_le_one (Fact.out : (1:ℝ) ≤ β)
       · norm_num
     rw [← ENNReal.ofReal_mul hnn, mul_comm]
-
 
 /-- The first `n + 1` letters of `ω`, read through `Iic n`, are its first
 `n + 1` letters read through `Fin (n + 1)`. -/

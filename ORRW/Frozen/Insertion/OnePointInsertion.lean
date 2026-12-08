@@ -29,9 +29,13 @@ Modelling decisions.
   states them as part of this lemma and uses them at `orrw.tex`, `660` and
   `670`, so they are asserted here rather than left to the reader.
 -/
-import ORRW.Basic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+module
+
+public import ORRW.Basic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+
+@[expose] public section
 
 open LatticeProb
 

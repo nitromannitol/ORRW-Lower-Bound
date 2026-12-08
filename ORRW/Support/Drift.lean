@@ -16,9 +16,13 @@ Nothing here is frozen.  The file has three parts.
 
 * The drift bound itself, `eq:drift`.
 -/
-import ORRW.Potential
-import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
-import LatticeProb.Walk.SimpleRandomWalkKernels.ResistancePacking
+module
+
+public import ORRW.Potential
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ResistancePacking
+
+@[expose] public section
 
 open LatticeProb
 

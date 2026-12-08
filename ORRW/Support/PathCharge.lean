@@ -1,4 +1,8 @@
-import ORRW.Support.PathFirstCrossing
+module
+
+public import ORRW.Support.PathFirstCrossing
+
+@[expose] public section
 
 /-!
 # Accumulated charge on infinite paths

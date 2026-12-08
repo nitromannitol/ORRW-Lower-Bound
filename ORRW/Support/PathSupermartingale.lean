@@ -1,9 +1,13 @@
-import ORRW.Support.AlmostSure
-import ORRW.Support.PathExitTime
-import ORRW.Support.Conditioning
-import ORRW.Support.SigmaTail
-import ORRW.Support.TimeCharge
-import ORRW.Frozen.Potential.Supermartingale
+module
+
+public import ORRW.Support.AlmostSure
+public import ORRW.Support.PathExitTime
+public import ORRW.Support.Conditioning
+public import ORRW.Support.SigmaTail
+public import ORRW.Support.TimeCharge
+public import ORRW.Frozen.Potential.Supermartingale
+
+@[expose] public section
 
 /-!
 # The supermartingale on infinite paths

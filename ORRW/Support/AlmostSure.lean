@@ -7,9 +7,13 @@ almost-sure statement.
 about `ORRW.prb` at a fixed time becomes a bound about one measure that covers
 all times at once, which is what an almost-sure claim needs.
 -/
-import ORRW.Support.InfinitePath
-import ORRW.Support.Occupation
-import ORRW.Frozen.AlmostSure.PathMeasureBridge
+module
+
+public import ORRW.Support.InfinitePath
+public import ORRW.Support.Occupation
+public import ORRW.Frozen.AlmostSure.PathMeasureBridge
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Finset Preorder Filter Real Asymptotics
 open scoped ENNReal

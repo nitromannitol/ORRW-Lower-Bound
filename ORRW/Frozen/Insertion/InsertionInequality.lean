@@ -23,10 +23,14 @@ Modelling decisions.
 
 * Ruling F-404 (real exponent).  `M^{1+1/d}` is a `Real.rpow` power.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.InsertionSum
-import ORRW.Frozen.Insertion.ExitTimeBounds
-import ORRW.Frozen.Insertion.ResistancePacking
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.InsertionSum
+public import ORRW.Frozen.Insertion.ExitTimeBounds
+public import ORRW.Frozen.Insertion.ResistancePacking
+
+@[expose] public section
 
 open LatticeProb
 

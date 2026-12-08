@@ -19,9 +19,13 @@ paper's proof.
   vector, the sign of one extremal coordinate of its inner endpoint, and that
   endpoint with the extremal coordinate deleted.
 -/
-import Mathlib
-import ORRW.Basic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+module
+
+public import Mathlib
+public import ORRW.Basic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+
+@[expose] public section
 
 open LatticeProb
 

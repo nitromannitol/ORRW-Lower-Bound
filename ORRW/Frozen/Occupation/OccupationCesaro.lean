@@ -10,9 +10,13 @@ See VERIFICATION.md for the distinction.
 The horizon M is at least the averaging window N, and the constant is quantified
 before beta, N, M, and the site z. This expresses uniformity over those parameters.
 -/
-import ORRW.Basic
-import ORRW.Support.Occupation
-import ORRW.Frozen.Occupation.Occupation
+module
+
+public import ORRW.Basic
+public import ORRW.Support.Occupation
+public import ORRW.Frozen.Occupation.Occupation
+
+@[expose] public section
 
 open ORRW Finset
 

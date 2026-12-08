@@ -85,8 +85,12 @@ Modelling decisions.
   `ORRW/Basic.lean`.  That identity is what makes the weighted averages of
   Section 3 and Section 5 genuine averages.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import ORRW.Support.Guards
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import ORRW.Support.Guards
+
+@[expose] public section
 
 open LatticeProb
 

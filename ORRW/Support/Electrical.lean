@@ -16,11 +16,15 @@ out of `x`. It proves that the unit voltage exists and is unique, that this effe
 is `-Δ_{A⁺}^{-1}(x,x)`, and the Dirichlet principle: every voltage that is `1` at `x` and `0` off
 `A⁺` has energy at least `1 / Reff`, with equality for the unit voltage.
 -/
-import ORRW.Basic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
-import ORRW.Frozen.Insertion.OnePointInsertion
+module
+
+public import ORRW.Basic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
+public import ORRW.Frozen.Insertion.OnePointInsertion
+
+@[expose] public section
 
 open LatticeProb Finset
 open scoped Matrix

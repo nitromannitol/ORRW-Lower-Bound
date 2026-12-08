@@ -25,9 +25,13 @@ Modelling decisions.
 * Ruling F-104 (real exponents).  `|A|^{2/d}` and `|A|^{1+2/d}` are `Real.rpow`
   powers of the cardinality cast to `ℝ`.
 -/
-import ORRW.Basic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.ExitTime
+module
+
+public import ORRW.Basic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ExitTime
+
+@[expose] public section
 
 open LatticeProb
 

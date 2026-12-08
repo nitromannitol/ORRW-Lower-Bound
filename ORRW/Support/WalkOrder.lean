@@ -23,15 +23,18 @@ The file has four parts.
 
 * A generic enumeration lemma: a key injective on a finite set enumerates it.
 -/
-import ORRW.Potential
-import ORRW.Support.Drift
+module
+
+public import ORRW.Potential
+public import ORRW.Support.Drift
+
+@[expose] public section
 
 namespace ORRW.Support
 
 open Finset ORRW
 
 variable {d n : ℕ}
-
 
 /-- The number of distinct edges traversed by the walk increases by exactly one at each step before the horizon. -/
 lemma E_succ_eq (w : Fin n → Dir d) {t : ℕ} (ht : t < n) :
@@ -202,7 +205,6 @@ lemma card_R_sigma_le (w : Fin n → Dir d) {k : ℕ} (hfin : k ≤ (E w n).card
   have h1 := card_R_le_card_E w (sigma_le_horizon w hfin)
   rwa [card_E_sigma w hfin] at h1
 
-
 /-! ### The sorting key -/
 
 open Classical in
@@ -311,7 +313,6 @@ lemma le_key (w : Fin n → Dir d) (K : ℕ) (x : Site d) :
     2 * lastNew w K x ≤ key w K x := by
   unfold key
   split <;> omega
-
 
 /-! ### Enumerating a finite set by an injective key -/
 
@@ -499,7 +500,6 @@ lemma R_mono (w : Fin n → Dir d) {j k : ℕ} (h : j ≤ k) : R w j ⊆ R w k :
 /-- Every site visited by the walk up to time m lies in its range, the containment underlying the bound on the number of sites reachable by the exit time. -/
 lemma S_subset_R (w : Fin n → Dir d) (m : ℕ) : S w m ⊆ R w m := Finset.filter_subset _ _
 
-
 /-! ### `lem:walk-order` -/
 
 /-- Lemma 3.2 of the paper (`lem:walk-order`, `orrw.tex`). -/
@@ -589,6 +589,5 @@ theorem insertion_order_of (hd : 1 ≤ d) (w : Fin n → Dir d)
       omega
     · have := sigma_strict_mono w h (le_trans hj₁k hfin)
       omega
-
 
 end ORRW.Support

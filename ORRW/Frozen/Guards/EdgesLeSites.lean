@@ -9,8 +9,12 @@ Paper line encoded, `orrw.tex` (equation `eq:edges-sites`):
 This is the step that converts crossed edges into visited sites in both main
 proofs.
 -/
-import ORRW.Basic
-import ORRW.Support.Guards
+module
+
+public import ORRW.Basic
+public import ORRW.Support.Guards
+
+@[expose] public section
 
 open ORRW Finset
 

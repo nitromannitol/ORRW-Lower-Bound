@@ -59,8 +59,12 @@ Modelling decisions.
   No positivity is assumed: `p ≥ 0`, `q ≥ 0` and `b ≥ 0` follow from `hPhi`,
   `hδ` and `hGam` at `m = 0`, so `θ > 0`.
 -/
-import ORRW.Potential
-import ORRW.Support.TimeCharge
+module
+
+public import ORRW.Potential
+public import ORRW.Support.TimeCharge
+
+@[expose] public section
 
 open ORRW Finset
 

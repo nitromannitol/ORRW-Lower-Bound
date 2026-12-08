@@ -1,13 +1,17 @@
-import ORRW.MainTheorems
-import ORRW.Support.Electrical
-import ORRW.Support.CesaroSharp
-import ORRW.Support.PathCharge
-import ORRW.Support.PathExitTime
-import ORRW.Support.PathFirstCrossingTail
-import ORRW.Support.PathInsertionOrder
-import ORRW.Support.PathSupermartingale
-import ORRW.Support.PathTimeCharge
-import ORRW.Support.DisplacementLiminf
+module
+
+public import ORRW.MainTheorems
+public import ORRW.Support.Electrical
+public import ORRW.Support.CesaroSharp
+public import ORRW.Support.PathCharge
+public import ORRW.Support.PathExitTime
+public import ORRW.Support.PathFirstCrossingTail
+public import ORRW.Support.PathInsertionOrder
+public import ORRW.Support.PathSupermartingale
+public import ORRW.Support.PathTimeCharge
+public import ORRW.Support.DisplacementLiminf
+
+@[expose] public section
 
 /-!
 # Axioms audit

@@ -1,5 +1,9 @@
-import ORRW.Support.PathPrefixBridge
-import ORRW.Frozen.Tail.TimeVersusCharge
+module
+
+public import ORRW.Support.PathPrefixBridge
+public import ORRW.Frozen.Tail.TimeVersusCharge
+
+@[expose] public section
 
 /-!
 # Exponential moments at a path stopping time

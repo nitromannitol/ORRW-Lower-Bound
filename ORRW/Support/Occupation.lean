@@ -9,14 +9,18 @@ and everything else in this file is bookkeeping around it: lifting a one-step
 identity to a fixed horizon, telescoping, and the two bounds on
 `κ_j = 4dβ/μ_j`.
 -/
-import Mathlib
-import ORRW.Potential
-import ORRW.Support.Drift
-import ORRW.Support.Conditioning
-import LatticeProb.Walk.SimpleRandomWalkKernels.Poisson
-import ORRW.Support.NewEdges
-import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
-import ORRW.Support.Return
+module
+
+public import Mathlib
+public import ORRW.Potential
+public import ORRW.Support.Drift
+public import ORRW.Support.Conditioning
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Poisson
+public import ORRW.Support.NewEdges
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+public import ORRW.Support.Return
+
+@[expose] public section
 
 open LatticeProb
 

@@ -1,5 +1,9 @@
-import ORRW.Support.PathExitTime
-import ORRW.Frozen.AlmostSure.DisplacementAlmostSure
+module
+
+public import ORRW.Support.PathExitTime
+public import ORRW.Frozen.AlmostSure.DisplacementAlmostSure
+
+@[expose] public section
 
 /-!
 # Displacement and exit times

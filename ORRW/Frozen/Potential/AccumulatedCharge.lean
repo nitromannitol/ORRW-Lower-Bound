@@ -33,8 +33,12 @@ Modelling decisions.
 * Ruling F-525 (real exponent).  `|E_m|^{1+1/d}` is a `Real.rpow` power of the
   cardinality cast to `ℝ`.
 -/
-import ORRW.Potential
-import ORRW.Support.ChargeAssembly
+module
+
+public import ORRW.Potential
+public import ORRW.Support.ChargeAssembly
+
+@[expose] public section
 
 open ORRW Finset
 
