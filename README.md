@@ -68,35 +68,35 @@ statement in the two tables is pinned by its SHA-256 hash in
 
 | Paper | Lean declaration | Content |
 |---|---|---|
-| [Theorem 1.1](paper/orrw.tex#L112) | [`ORRW.Frozen.range_lower_bound`](ORRW/Frozen/RangeLowerBound.lean#L18) | Range lower bound. |
-| [Theorem 1.2](paper/orrw.tex#L128) | [`ORRW.Frozen.range_tail`](ORRW/Frozen/RangeTail.lean#L20) | Stretched-exponential tail. |
-| [After Theorem 1.2](paper/orrw.tex#L138) | [`ORRW.Frozen.range_ae`](ORRW/Frozen/AlmostSure/RangeAlmostSure.lean#L34) | Almost-sure range lower bound. Proved as an eventual lower bound, which implies the bound on the lower limit. |
-| [Theorem 1.3](paper/orrw.tex#L145) | [`ORRW.Frozen.occupation_measure`](ORRW/Frozen/Occupation/OccupationMeasure.lean#L26) | Occupation measure. The constant does not depend on the site. |
-| [Lemma 2.1](paper/orrw.tex#L423) | [`ORRW.Frozen.max_exit`](ORRW/Frozen/Insertion/ExitTimeBounds.lean#L37) | Exit time bounds. |
-| [Lemma 2.2](paper/orrw.tex#L447) | [`ORRW.Frozen.one_point_insertion`](ORRW/Frozen/Insertion/OnePointInsertion.lean#L41) | Adding one vertex. Stated with the inverse diagonal of the Dirichlet Laplacian; see [Scope](#scope). |
-| [Lemma 2.3](paper/orrw.tex#L485) | [`ORRW.Frozen.resistance_packing`](ORRW/Frozen/Insertion/ResistancePacking.lean#L37) | Sum of effective resistances. |
-| [Lemma 2.4](paper/orrw.tex#L515) | [`ORRW.Frozen.insertion_inequality`](ORRW/Frozen/Insertion/InsertionInequality.lean#L36) | Sum over successive vertex additions. |
-| [Lemma 3.1](paper/orrw.tex#L596) | [`ORRW.Frozen.supermartingale_drift`](ORRW/Frozen/Potential/Supermartingale.lean#L51) | A supermartingale. Stated as the equivalent one-step drift inequality. |
-| [Lemma 3.2](paper/orrw.tex#L632) | [`ORRW.Frozen.insertion_order`](ORRW/Frozen/Potential/InsertionOrder.lean#L58) | Ordering the visited sites. |
-| [Proposition 3.3](paper/orrw.tex#L669) | [`ORRW.Frozen.accumulated_charge`](ORRW/Frozen/Potential/AccumulatedCharge.lean#L42) | Bound on the nondecreasing process. Proved for every finite history of steps, which implies the almost-sure statement. |
-| [Display (18)](paper/orrw.tex#L723) | [`ORRW.Frozen.card_edges_le_card_range`](ORRW/Frozen/Guards/EdgesLeSites.lean#L18) | Traversed edges bounded by visited sites. |
-| [Lemma 5.1](paper/orrw.tex#L739) | [`ORRW.Frozen.time_versus_charge`](ORRW/Frozen/Tail/TimeVersusCharge.lean#L73) | An exponential-moment bound. Stated for every clock with predictable increments in `{0, 1}`, which includes the stopped clock of the paper. |
-| [Proposition 5.2](paper/orrw.tex#L792) | [`ORRW.Frozen.sigma_tail`](ORRW/Frozen/Tail/SigmaTail.lean#L43) | Tail of $\sigma_k$. |
-| [Proposition 6.1](paper/orrw.tex#L863) | [`ORRW.Frozen.displacement`](ORRW/Frozen/Tail/Displacement.lean#L63) | Displacement and exit times. The bounds in expectation; the next row is the almost-sure clause. |
-| [Proposition 6.1](paper/orrw.tex#L863) | [`ORRW.Frozen.displacement_ae`](ORRW/Frozen/AlmostSure/DisplacementAlmostSure.lean#L28) | Displacement and exit times. The almost-sure clause, proved as an eventual lower bound, which implies the bound on the lower limit. |
-| [Proposition 7.1](paper/orrw.tex#L912) | [`ORRW.Frozen.exponents_optimal`](ORRW/Frozen/Tail/ExponentsOptimal.lean#L43) | The exponents are optimal. |
-| [Lemma 8.1](paper/orrw.tex#L991) | [`ORRW.Frozen.lazy_green_bounds`](ORRW/Frozen/Occupation/LazyGreen.lean#L94) | Truncated Green function. |
-| [Theorem 8.2](paper/orrw.tex#L1039) | [`ORRW.Frozen.occupation`](ORRW/Frozen/Occupation/Occupation.lean#L70) | Occupation of a site. |
-| [Display (25)](paper/orrw.tex#L1102) | [`ORRW.Frozen.occupation_cesaro`](ORRW/Frozen/Occupation/OccupationCesaro.lean#L20) | Time-averaged occupation bound. A weaker consequence of the display; the display itself is `ORRW.occupation_cesaro_sharp`. |
+| [Theorem 1.1](paper/orrw.tex#L112) | [`ORRW.Frozen.range_lower_bound`](ORRW/Frozen/RangeLowerBound.lean#L22) | Range lower bound. |
+| [Theorem 1.2](paper/orrw.tex#L128) | [`ORRW.Frozen.range_tail`](ORRW/Frozen/RangeTail.lean#L24) | Stretched-exponential tail. |
+| [After Theorem 1.2](paper/orrw.tex#L138) | [`ORRW.Frozen.range_ae`](ORRW/Frozen/AlmostSure/RangeAlmostSure.lean#L38) | Almost-sure range lower bound. Proved as an eventual lower bound, which implies the bound on the lower limit. |
+| [Theorem 1.3](paper/orrw.tex#L145) | [`ORRW.Frozen.occupation_measure`](ORRW/Frozen/Occupation/OccupationMeasure.lean#L30) | Occupation measure. The constant does not depend on the site. |
+| [Lemma 2.1](paper/orrw.tex#L423) | [`ORRW.Frozen.max_exit`](ORRW/Frozen/Insertion/ExitTimeBounds.lean#L41) | Exit time bounds. |
+| [Lemma 2.2](paper/orrw.tex#L447) | [`ORRW.Frozen.one_point_insertion`](ORRW/Frozen/Insertion/OnePointInsertion.lean#L45) | Adding one vertex. Stated with the inverse diagonal of the Dirichlet Laplacian; see [Scope](#scope). |
+| [Lemma 2.3](paper/orrw.tex#L485) | [`ORRW.Frozen.resistance_packing`](ORRW/Frozen/Insertion/ResistancePacking.lean#L41) | Sum of effective resistances. |
+| [Lemma 2.4](paper/orrw.tex#L515) | [`ORRW.Frozen.insertion_inequality`](ORRW/Frozen/Insertion/InsertionInequality.lean#L40) | Sum over successive vertex additions. |
+| [Lemma 3.1](paper/orrw.tex#L596) | [`ORRW.Frozen.supermartingale_drift`](ORRW/Frozen/Potential/Supermartingale.lean#L55) | A supermartingale. Stated as the equivalent one-step drift inequality. |
+| [Lemma 3.2](paper/orrw.tex#L632) | [`ORRW.Frozen.insertion_order`](ORRW/Frozen/Potential/InsertionOrder.lean#L62) | Ordering the visited sites. |
+| [Proposition 3.3](paper/orrw.tex#L669) | [`ORRW.Frozen.accumulated_charge`](ORRW/Frozen/Potential/AccumulatedCharge.lean#L46) | Bound on the nondecreasing process. Proved for every finite history of steps, which implies the almost-sure statement. |
+| [Display (18)](paper/orrw.tex#L723) | [`ORRW.Frozen.card_edges_le_card_range`](ORRW/Frozen/Guards/EdgesLeSites.lean#L22) | Traversed edges bounded by visited sites. |
+| [Lemma 5.1](paper/orrw.tex#L739) | [`ORRW.Frozen.time_versus_charge`](ORRW/Frozen/Tail/TimeVersusCharge.lean#L77) | An exponential-moment bound. Stated for every clock with predictable increments in `{0, 1}`, which includes the stopped clock of the paper. |
+| [Proposition 5.2](paper/orrw.tex#L792) | [`ORRW.Frozen.sigma_tail`](ORRW/Frozen/Tail/SigmaTail.lean#L47) | Tail of $\sigma_k$. |
+| [Proposition 6.1](paper/orrw.tex#L863) | [`ORRW.Frozen.displacement`](ORRW/Frozen/Tail/Displacement.lean#L67) | Displacement and exit times. The bounds in expectation; the next row is the almost-sure clause. |
+| [Proposition 6.1](paper/orrw.tex#L863) | [`ORRW.Frozen.displacement_ae`](ORRW/Frozen/AlmostSure/DisplacementAlmostSure.lean#L32) | Displacement and exit times. The almost-sure clause, proved as an eventual lower bound, which implies the bound on the lower limit. |
+| [Proposition 7.1](paper/orrw.tex#L912) | [`ORRW.Frozen.exponents_optimal`](ORRW/Frozen/Tail/ExponentsOptimal.lean#L47) | The exponents are optimal. |
+| [Lemma 8.1](paper/orrw.tex#L991) | [`ORRW.Frozen.lazy_green_bounds`](ORRW/Frozen/Occupation/LazyGreen.lean#L98) | Truncated Green function. |
+| [Theorem 8.2](paper/orrw.tex#L1039) | [`ORRW.Frozen.occupation`](ORRW/Frozen/Occupation/Occupation.lean#L74) | Occupation of a site. |
+| [Display (25)](paper/orrw.tex#L1102) | [`ORRW.Frozen.occupation_cesaro`](ORRW/Frozen/Occupation/OccupationCesaro.lean#L24) | Time-averaged occupation bound. A weaker consequence of the display; the display itself is `ORRW.occupation_cesaro_sharp`. |
 
 Four further statements check basic facts about the Lean model; the paper does not state them.
 
 | Fact about the model | Lean declaration |
 |---|---|
-| The sum of the weights of the edges at a site is positive. | [`ORRW.Frozen.totalWeight_pos`](ORRW/Frozen/Guards/TotalWeightPos.lean#L14) |
-| The probabilities of the histories of `n` steps sum to one. | [`ORRW.Frozen.sum_prob_eq_one`](ORRW/Frozen/Guards/ProbIsPMF.lean#L15) |
-| In dimension two, the expected range after one step is two. | [`ORRW.Frozen.expect_card_range_one_step`](ORRW/Frozen/Guards/OneStepWitness.lean#L20) |
-| The law on infinite histories has the given laws of the first `n` steps. | [`ORRW.Frozen.pathMeasure_restr`](ORRW/Frozen/AlmostSure/PathMeasureBridge.lean#L34) |
+| The sum of the weights of the edges at a site is positive. | [`ORRW.Frozen.totalWeight_pos`](ORRW/Frozen/Guards/TotalWeightPos.lean#L18) |
+| The probabilities of the histories of `n` steps sum to one. | [`ORRW.Frozen.sum_prob_eq_one`](ORRW/Frozen/Guards/ProbIsPMF.lean#L19) |
+| In dimension two, the expected range after one step is two. | [`ORRW.Frozen.expect_card_range_one_step`](ORRW/Frozen/Guards/OneStepWitness.lean#L24) |
+| The law on infinite histories has the given laws of the first `n` steps. | [`ORRW.Frozen.pathMeasure_restr`](ORRW/Frozen/AlmostSure/PathMeasureBridge.lean#L38) |
 
 <!-- PAPER-MAP-END -->
 
