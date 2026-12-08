@@ -90,6 +90,7 @@ lemma h_mono (hd : 0 < d) {A B : Finset (Site d)} (hAB : A ⊆ B) (x : Site d) :
     Finset.sum_le_sum fun a _ => u_mono hd hAB _
   linarith
 
+
 /-! ### The charge as a sum over the new-edge times -/
 
 /-- Identifies the charge accumulated through time m as a sum over the crossed edges, reindexing the steps at which a new edge appears. -/
@@ -217,5 +218,6 @@ lemma nu_sigma_pred_ne_zero (hd : 0 < d) (w : Fin n → Dir d) {j : ℕ} (hj : 1
     rw [hstep]
     exact hm2
   exact edge_new_at_sigma w hj hfin hedge
+
 
 end ORRW.Support
