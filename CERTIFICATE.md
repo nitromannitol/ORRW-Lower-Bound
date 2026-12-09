@@ -19,10 +19,10 @@ see [VERIFICATION.md](VERIFICATION.md) for the correspondence and its limits.
 | Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
 | Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/orrw.tex`) SHA-256 | `cd913b195b6a2e4992eae367952beaba3a065ff2b0e7aaa9b794ab69e7b5781a` |
-| Lean sources and build configuration SHA-256 | `4d63259e844110da7ab484d4627319886b163dcf5542ac50baf50dc5eb3c44fa` |
+| Lean sources and build configuration SHA-256 | `f1555dba2f0a9dc5878e637137eaa07f8b911ff767a954c6931a03184332066e` |
 | Build | succeeded |
 | Build warnings | 0 |
-| Generated | 2026-12-02 |
+| Generated | 2026-12-08 |
 
 ## Reproducing it
 
