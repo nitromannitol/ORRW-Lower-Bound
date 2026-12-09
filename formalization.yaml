@@ -34,7 +34,7 @@ sources:
       The paper under formalization. Every theorem, lemma and proposition is
       formalized; see status.scope for the precise scope and
       fidelity.divergences for the differences in formulation.
-    license: "arXiv non-exclusive distribution license 1.0"
+    license: "Apache-2.0"
     author_endorsement: "n/a"   # the formalizer is an author of the source
 
 related_formalizations:
